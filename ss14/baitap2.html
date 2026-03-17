@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="product-list">
+        <!-- Danh sach san pham -->
+    </ul>
+     <form id="product-from">
+        <input type="text" id="produc-name" placeholder="Ten gia san pham">
+        <input type="number" id="product-price" placeholder="Gia(VND)">
+        <button type="submit">Them san pham</button>
+    </form>
+    <script>
+        const products = [
+            { id: 1, name: "Banh chung", price: 150000 },
+            { id: 2, name: "Gio lua", price: 180000 },
+            { id: 3, name: "Canh dao", price: 500000 },
+            { id: 4, name: "Mut tet", price: 120000 },
+            { id: 5, name: "Bao li xi", price: 250000 },
+            { id: 6, name: "Dua hau tet", price: 80000 },
+        ];
+        // lay cac phan tu 
+        const form = document.getElementById("products-form");
+        const productsList = document.getElementById("products-list");
+        const nameInput = document.getElementById("products-name");
+        const priceInput = document.getElementById("products-price");
+        event.preventDefault(); // ngan reload trang ;
+        // lang nghe submit 
+        let newId = (product) => {
+            let max = products[0].id ;
+            products.forEach((value) => {
+            if (value.id > max){
+                max = value.id;
+            }
+            return max + 1 ;
+        });
+        }
+        const event = form.addEventListener("submit");
+        const name = nameInput.trim();
+        const price = priceInput.trim();
+        const newProducts = {
+            id : newId ,
+            name : name , 
+            price : Number(price),
+        };
+        const li = document.createElement("li");
+        li.innerHTML=`
+            ${newProducts} - ${newProducts.price}
+        `;
+        productsList.appendChild(li);
+        nameInput = "";
+        priceInput = "";
+
+    </script>
+</body>
+</html>

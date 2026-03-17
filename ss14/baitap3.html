@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h2>Danh sách sản phẩm Tết</h2>
+
+    <ul id="product-list"></ul>
+
+    <form id="product-form">
+        <input type="text" id="product-name" placeholder="Tên sản phẩm">
+        <input type="number" id="product-price" placeholder="Giá (VND)">
+        <button type="submit">Thêm sản phẩm</button>
+    </form>
+    <script>
+        const products = [
+            { id: 1, name: "Bánh chưng", price: 150000 },
+            { id: 2, name: "Giò lụa", price: 180000 },
+            { id: 3, name: "Cánh đào", price: 500000 },
+            { id: 4, name: "Mứt tết", price: 120000 },
+            { id: 5, name: "Bao lì xì", price: 250000 },
+            { id: 6, name: "Dưa hấu tết", price: 80000 },
+        ];
+
+        const productList = document.getElementById("product-list");
+
+         function createProduct(product) {
+
+            const li = document.createElement("li");
+            li.classList.add("product-item");
+
+            li.innerHTML = `
+            ${product.name} - ${product.price} VND
+            <button class="delete-btn">Xóa</button>
+        `;
+
+            const deleteBtn = li.querySelector(".delete-btn");
+
+            deleteBtn.addEventListener("click", function () { // em van ch hieu phan nay 
+
+                const confirmDelete = confirm("Bạn có chắc muốn xóa sản phẩm này?");
+
+                if (confirmDelete) {
+                    li.remove(); // remove hamf xoa 
+                }
+
+            });
+
+            productList.appendChild(li);
+        }
+
+        products.forEach(function (product) {
+            createProduct(product);
+        });
+
+    </script>
+</body>
+
+</html>
